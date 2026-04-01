@@ -141,13 +141,13 @@ class DepthAnythingROS(Node):
         self.get_logger().info(
             f'The parameter device is set to: [{self.device}]')
 
-        self.declare_parameter('model_file', 'depth_anything_v2_vits.pth')
+        self.declare_parameter('model_file', 'depth_anything_v2_metric_hypersim_vitl.pth')
         requested_model = self.get_parameter('model_file').get_parameter_value().string_value
         self.model_file = self._resolve_model_path(requested_model)
         self.get_logger().info(
             f'The parameter model_file is set to: [{requested_model}] (resolved to {self.model_file})')
 
-        self.declare_parameter('encoder', 'vits')
+        self.declare_parameter('encoder', 'vitl')
         self.encoder = self.get_parameter(
             'encoder').get_parameter_value().string_value
         self.get_logger().info(
